@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: tama-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tama_user
+      POSTGRES_PASSWORD: tama_password
+      POSTGRES_DB: tama_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - tama_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tama_user -d tama_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  tama_pgdata:
